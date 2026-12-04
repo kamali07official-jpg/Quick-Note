@@ -1,26 +1,73 @@
-# Quick Note Application
+# Quick Note App
 
-Single-page app: write a note → sent to a Python (Flask) backend → stored in SQLite → shown on the same page.
+A simple note-taking web app built with Flask and SQLite. Write, edit, and delete notes in the browser. Notes are saved in a local database, so they stay even after you close the app.
 
-## Tech
-- Frontend: HTML, CSS, JavaScript (fetch API)
-- Backend: Python + Flask
-- Database: SQLite (`notes.db`, auto-created)
+## Features
 
-## Run
-```bash
-pip install -r requirements.txt
-python app.py
+- Add a note
+- Edit a note
+- Delete a note
+- Notes saved permanently (SQLite)
+
+## Tech Stack
+
+- **Backend:** Python, Flask
+- **Database:** SQLite
+- **Frontend:** HTML, CSS, JavaScript
+
+## Project Structure
+
 ```
-Open http://127.0.0.1:5000
+quick-note-app/
+├── app.py              # Flask server and API routes
+├── requirements.txt    # Python dependencies
+├── templates/
+│   └── index.html      # Web page
+└── notes.db            # Created automatically on first run
+```
 
-## API
-| Method | Route | Purpose |
-|--------|-------|---------|
-| GET | /notes | List all notes |
-| POST | /notes | Add a note `{content}` |
-| PUT | /notes/<id> | Edit a note |
-| DELETE | /notes/<id> | Delete a note |
+## Setup and Run
 
-## Request-response flow
-Save click → `fetch(POST /notes)` → Flask inserts into SQLite → page calls `GET /notes` → list re-renders.
+**Requirement:** Python 3.8 or higher
+
+1. Clone the repository and open the folder:
+   ```bash
+   git clone https://github.com/kamali07official-jpg/Quick-Note.git
+   cd Quick-Note
+   ```
+
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate        # Windows
+   source venv/bin/activate     # Mac/Linux
+   ```
+
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Start the app:
+   ```bash
+   python app.py
+   ```
+
+5. Open in your browser: **http://127.0.0.1:5000**
+
+Press `Ctrl+C` in the terminal to stop the server.
+
+## API Endpoints
+
+| Method | Route          | Action          |
+|--------|----------------|-----------------|
+| GET    | `/notes`       | Get all notes   |
+| POST   | `/notes`       | Add a note      |
+| PUT    | `/notes/<id>`  | Edit a note     |
+| DELETE | `/notes/<id>`  | Delete a note   |
+
+## Troubleshooting
+
+- **`python` not found:** try `python3`.
+- **Port 5000 already in use:** change the last line of `app.py` to `app.run(debug=True, port=5001)`.
+- **`ModuleNotFoundError: flask`:** activate the virtual environment and run `pip install -r requirements.txt` again.
